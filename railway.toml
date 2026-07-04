@@ -1,5 +1,5 @@
 [build]
-command = "pip install -r requirements.txt"
+buildCommand = "pip install -r requirements.txt"
 
-[start]
-command = "python app.py"
+[deploy]
+startCommand = "gunicorn --bind 0.0.0.0:$PORT wsgi:app"
