@@ -1,153 +1,736 @@
-Summary
-=======
+# 🎬 Movie Recommendation System
 
-This dataset (ml-latest-small) describes 5-star rating and free-text tagging activity from [MovieLens](http://movielens.org), a movie recommendation service. It contains 100836 ratings and 3683 tag applications across 9742 movies. These data were created by 610 users between March 29, 1996 and September 24, 2018. This dataset was generated on September 26, 2018.
+A Python-based movie recommendation web application that helps users discover movies based on recommendation logic built using the **MovieLens dataset**.
 
-Users were selected at random for inclusion. All selected users had rated at least 20 movies. No demographic information is included. Each user is represented by an id, and no other information is provided.
+The project processes movie metadata, user ratings, and related dataset information to generate movie recommendations through an easy-to-use web application.
 
-The data are contained in the files `links.csv`, `movies.csv`, `ratings.csv` and `tags.csv`. More details about the contents and use of all these files follows.
+The application is structured with separate recommendation logic and web application components and includes deployment configurations for **Railway** and **Render**.
 
-This is a *development* dataset. As such, it may change over time and is not an appropriate dataset for shared research results. See available *benchmark* datasets if that is your intent.
+---
 
-This and other GroupLens data sets are publicly available for download at <http://grouplens.org/datasets/>.
+## 📌 Project Overview
 
+With thousands of movies available across different platforms, finding movies that match a user's interests can be difficult.
 
-Usage License
-=============
+The **Movie Recommendation System** is designed to simplify movie discovery by analyzing information from the MovieLens dataset and generating relevant movie suggestions.
 
-Neither the University of Minnesota nor any of the researchers involved can guarantee the correctness of the data, its suitability for any particular purpose, or the validity of results based on the use of the data set. The data set may be used for any research purposes under the following conditions:
+The project demonstrates practical concepts related to:
 
-* The user may not state or imply any endorsement from the University of Minnesota or the GroupLens Research Group.
-* The user must acknowledge the use of the data set in publications resulting from the use of the data set (see below for citation information).
-* The user may redistribute the data set, including transformations, so long as it is distributed under these same license conditions.
-* The user may not use this information for any commercial or revenue-bearing purposes without first obtaining permission from a faculty member of the GroupLens Research Project at the University of Minnesota.
-* The executable software scripts are provided "as is" without warranty of any kind, either expressed or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. The entire risk as to the quality and performance of them is with you. Should the program prove defective, you assume the cost of all necessary servicing, repair or correction.
+- Recommendation systems
+- Data processing
+- Python application development
+- Movie dataset analysis
+- User-rating data
+- Web application development
+- Cloud deployment
 
-In no event shall the University of Minnesota, its affiliates or employees be liable to you for any damages arising out of the use or inability to use these programs (including but not limited to loss of data or data being rendered inaccurate).
+The recommendation engine is separated from the main application logic, making the project easier to maintain and extend.
 
-If you have any further questions or comments, please email <grouplens-info@umn.edu>
+---
 
+## 🎯 Objectives
 
-Citation
-========
+The main objectives of this project are:
 
-To acknowledge use of the dataset in publications, please cite the following paper:
+- Build a movie recommendation application using Python
+- Work with a real-world movie recommendation dataset
+- Process movie metadata and user-rating information
+- Generate relevant movie recommendations
+- Provide recommendations through a web interface
+- Separate recommendation logic from application logic
+- Handle movie and rating datasets efficiently
+- Deploy the application to cloud platforms
+- Build a foundation for more advanced recommendation algorithms
 
-> F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets: History and Context. ACM Transactions on Interactive Intelligent Systems (TiiS) 5, 4: 19:1–19:19. <https://doi.org/10.1145/2827872>
+---
 
+## ✨ Key Features
 
-Further Information About GroupLens
-===================================
+### 🎬 Movie Recommendations
 
-GroupLens is a research group in the Department of Computer Science and Engineering at the University of Minnesota. Since its inception in 1992, GroupLens's research projects have explored a variety of fields including:
+The application provides movie recommendations using information available in the MovieLens dataset.
 
-* recommender systems
-* online communities
-* mobile and ubiquitious technologies
-* digital libraries
-* local geographic information systems
+The general recommendation workflow is:
 
-GroupLens Research operates a movie recommender based on collaborative filtering, MovieLens, which is the source of these data. We encourage you to visit <http://movielens.org> to try it out! If you have exciting ideas for experimental work to conduct on MovieLens, send us an email at <grouplens-info@cs.umn.edu> - we are always interested in working with external collaborators.
+```text
+User
+  │
+  ▼
+Movie Recommendation Application
+  │
+  ▼
+Recommendation Engine
+  │
+  ▼
+MovieLens Dataset
+  │
+  ├── Movie Information
+  ├── User Ratings
+  ├── Tags
+  └── External Movie IDs
+  │
+  ▼
+Recommendation Results
+```
 
+---
 
-Content and Use of Files
-========================
+### 🔍 Movie Discovery
 
-Formatting and Encoding
------------------------
+The system helps users discover movies from a dataset containing thousands of titles across multiple genres.
 
-The dataset files are written as [comma-separated values](http://en.wikipedia.org/wiki/Comma-separated_values) files with a single header row. Columns that contain commas (`,`) are escaped using double-quotes (`"`). These files are encoded as UTF-8. If accented characters in movie titles or tag values (e.g. Misérables, Les (1995)) display incorrectly, make sure that any program reading the data, such as a text editor, terminal, or script, is configured for UTF-8.
+Movie genres in the dataset include:
 
+- Action
+- Adventure
+- Animation
+- Comedy
+- Crime
+- Documentary
+- Drama
+- Fantasy
+- Film-Noir
+- Horror
+- Musical
+- Mystery
+- Romance
+- Sci-Fi
+- Thriller
+- War
+- Western
 
-User Ids
---------
+---
 
-MovieLens users were selected at random for inclusion. Their ids have been anonymized. User ids are consistent between `ratings.csv` and `tags.csv` (i.e., the same id refers to the same user across the two files).
+### 📊 MovieLens Dataset Integration
 
+The project uses the **MovieLens `ml-latest-small` dataset**.
 
-Movie Ids
----------
+The dataset contains:
 
-Only movies with at least one rating or tag are included in the dataset. These movie ids are consistent with those used on the MovieLens web site (e.g., id `1` corresponds to the URL <https://movielens.org/movies/1>). Movie ids are consistent between `ratings.csv`, `tags.csv`, `movies.csv`, and `links.csv` (i.e., the same id refers to the same movie across these four data files).
+- **9,742 movies**
+- **100,836 ratings**
+- **3,683 tag applications**
+- **610 users**
 
+The dataset includes ratings collected between March 1996 and September 2018.
 
-Ratings Data File Structure (ratings.csv)
------------------------------------------
+> These figures describe the version of `ml-latest-small` documented in the dataset README included with this repository.
 
-All ratings are contained in the file `ratings.csv`. Each line of this file after the header row represents one rating of one movie by one user, and has the following format:
+---
 
-    userId,movieId,rating,timestamp
+### ⭐ User Rating Data
 
-The lines within this file are ordered first by userId, then, within user, by movieId.
+The `ratings.csv` dataset contains user-generated movie ratings.
 
-Ratings are made on a 5-star scale, with half-star increments (0.5 stars - 5.0 stars).
+Each rating contains:
 
-Timestamps represent seconds since midnight Coordinated Universal Time (UTC) of January 1, 1970.
+```text
+userId
+movieId
+rating
+timestamp
+```
 
+Ratings use a 5-star scale with half-star increments:
 
-Tags Data File Structure (tags.csv)
------------------------------------
+```text
+0.5 ⭐ → 5.0 ⭐
+```
 
-All tags are contained in the file `tags.csv`. Each line of this file after the header row represents one tag applied to one movie by one user, and has the following format:
+This information provides the foundation for analyzing user preferences and building recommendation algorithms.
 
-    userId,movieId,tag,timestamp
+---
 
-The lines within this file are ordered first by userId, then, within user, by movieId.
+### 🏷️ Movie Tags
 
-Tags are user-generated metadata about movies. Each tag is typically a single word or short phrase. The meaning, value, and purpose of a particular tag is determined by each user.
+The `tags.csv` file contains user-generated metadata associated with movies.
 
-Timestamps represent seconds since midnight Coordinated Universal Time (UTC) of January 1, 1970.
+Each record contains:
 
+```text
+userId
+movieId
+tag
+timestamp
+```
 
-Movies Data File Structure (movies.csv)
----------------------------------------
+Tags provide additional contextual information about movies.
 
-Movie information is contained in the file `movies.csv`. Each line of this file after the header row represents one movie, and has the following format:
+---
 
-    movieId,title,genres
+### 🎞️ Movie Metadata
 
-Movie titles are entered manually or imported from <https://www.themoviedb.org/>, and include the year of release in parentheses. Errors and inconsistencies may exist in these titles.
+The `movies.csv` file contains:
 
-Genres are a pipe-separated list, and are selected from the following:
+```text
+movieId
+title
+genres
+```
 
-* Action
-* Adventure
-* Animation
-* Children's
-* Comedy
-* Crime
-* Documentary
-* Drama
-* Fantasy
-* Film-Noir
-* Horror
-* Musical
-* Mystery
-* Romance
-* Sci-Fi
-* Thriller
-* War
-* Western
-* (no genres listed)
+Each movie is associated with a unique MovieLens ID, title, and one or more genres.
 
+---
 
-Links Data File Structure (links.csv)
----------------------------------------
+### 🔗 External Movie Identifiers
 
-Identifiers that can be used to link to other sources of movie data are contained in the file `links.csv`. Each line of this file after the header row represents one movie, and has the following format:
+The `links.csv` file provides identifiers that can be used to connect MovieLens movie records with external movie databases.
 
-    movieId,imdbId,tmdbId
+It contains:
 
-movieId is an identifier for movies used by <https://movielens.org>. E.g., the movie Toy Story has the link <https://movielens.org/movies/1>.
+```text
+movieId
+imdbId
+tmdbId
+```
 
-imdbId is an identifier for movies used by <http://www.imdb.com>. E.g., the movie Toy Story has the link <http://www.imdb.com/title/tt0114709/>.
+These identifiers can support future integrations with external movie information services.
 
-tmdbId is an identifier for movies used by <https://www.themoviedb.org>. E.g., the movie Toy Story has the link <https://www.themoviedb.org/movie/862>.
+---
 
-Use of the resources listed above is subject to the terms of each provider.
+### ☁️ Cloud Deployment Support
 
+The repository contains configuration files for deployment using:
 
-Cross-Validation
-----------------
+- Railway
+- Render
 
-Prior versions of the MovieLens dataset included either pre-computed cross-folds or scripts to perform this computation. We no longer bundle either of these features with the dataset, since most modern toolkits provide this as a built-in feature. If you wish to learn about standard approaches to cross-fold computation in the context of recommender systems evaluation, see [LensKit](http://lenskit.org) for tools, documentation, and open-source code examples.
+This allows the application to be deployed and accessed as an online web service.
+
+---
+
+## 🏗️ System Architecture
+
+```text
+                       User
+                         │
+                         ▼
+                  Web Application
+                     app.py
+                         │
+                         ▼
+              Recommendation Engine
+                recommendation.py
+                         │
+             ┌───────────┼───────────┐
+             │           │           │
+             ▼           ▼           ▼
+         movies.csv  ratings.csv  tags.csv
+             │           │           │
+             └───────────┼───────────┘
+                         │
+                         ▼
+                  Data Processing
+                         │
+                         ▼
+              Recommendation Logic
+                         │
+                         ▼
+                Recommended Movies
+                         │
+                         ▼
+                   User Interface
+```
+
+---
+
+## 🔄 Application Workflow
+
+### Step 1 – Load Dataset
+
+The application loads the required MovieLens dataset files.
+
+```text
+movies.csv
+ratings.csv
+tags.csv
+links.csv
+```
+
+### Step 2 – Process Movie Data
+
+Movie information and relevant recommendation data are processed by the application.
+
+### Step 3 – User Interaction
+
+The user interacts with the web application to request or explore movie recommendations.
+
+### Step 4 – Recommendation Processing
+
+The recommendation logic in:
+
+```text
+recommendation.py
+```
+
+processes the relevant data to determine movie recommendations.
+
+### Step 5 – Display Results
+
+The recommended movies are returned and displayed to the user through the application interface.
+
+---
+
+## 🛠️ Tech Stack
+
+### Programming Language
+
+- Python
+
+### Data Processing
+
+- CSV-based data processing
+- MovieLens dataset
+
+### Recommendation System
+
+- Python-based recommendation logic
+
+### Web Application
+
+- Python web application
+
+### Deployment
+
+- Railway
+- Render
+
+### Server Configuration
+
+- WSGI
+- Procfile
+
+### Version Control
+
+- Git
+- GitHub
+
+---
+
+## 📁 Project Structure
+
+```text
+Movie_Recommendation/
+│
+├── __pycache__/
+│
+├── app.py
+├── recommendation.py
+├── wsgi.py
+│
+├── movies.csv
+├── ratings.csv
+├── tags.csv
+├── links.csv
+│
+├── requirements.txt
+├── runtime.txt
+│
+├── Procfile
+├── railway.toml
+├── render.yaml
+│
+├── README.txt
+└── README.md
+```
+
+---
+
+## 📄 File Descriptions
+
+| File | Description |
+|---|---|
+| `app.py` | Main web application |
+| `recommendation.py` | Contains the movie recommendation logic |
+| `wsgi.py` | WSGI entry point for application deployment |
+| `movies.csv` | Contains movie titles and genres |
+| `ratings.csv` | Contains user ratings for movies |
+| `tags.csv` | Contains user-generated movie tags |
+| `links.csv` | Maps MovieLens IDs to IMDb and TMDb IDs |
+| `requirements.txt` | Python dependencies |
+| `runtime.txt` | Specifies the Python runtime version |
+| `Procfile` | Application process configuration |
+| `railway.toml` | Railway deployment configuration |
+| `render.yaml` | Render deployment configuration |
+| `README.txt` | Original MovieLens dataset documentation |
+
+---
+
+## 📊 Dataset
+
+This project uses the **MovieLens `ml-latest-small` dataset**.
+
+MovieLens datasets are provided by **GroupLens Research** at the University of Minnesota.
+
+### Dataset Files
+
+#### `movies.csv`
+
+Contains movie information:
+
+```text
+movieId,title,genres
+```
+
+Example structure:
+
+```text
+1,Toy Story (1995),Adventure|Animation|Children|Comedy|Fantasy
+```
+
+---
+
+#### `ratings.csv`
+
+Contains user movie ratings:
+
+```text
+userId,movieId,rating,timestamp
+```
+
+Ratings range from:
+
+```text
+0.5 to 5.0
+```
+
+---
+
+#### `tags.csv`
+
+Contains user-generated movie tags:
+
+```text
+userId,movieId,tag,timestamp
+```
+
+---
+
+#### `links.csv`
+
+Contains external movie database identifiers:
+
+```text
+movieId,imdbId,tmdbId
+```
+
+These identifiers can be used to connect movies with services such as IMDb and TMDb, subject to those services' terms and API requirements.
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Before running the application, make sure you have:
+
+- Python 3.12+
+- pip
+- Git
+
+---
+
+## 📥 Clone the Repository
+
+Clone the repository:
+
+```bash
+git clone https://github.com/sandeepreddy0485/Movie_Recommendation.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd Movie_Recommendation
+```
+
+---
+
+## 🐍 Create a Virtual Environment
+
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+### Windows
+
+```bash
+.venv\Scripts\activate
+```
+
+### macOS/Linux
+
+```bash
+source .venv/bin/activate
+```
+
+---
+
+## 📦 Install Dependencies
+
+Install the required Python packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## ▶️ Run the Application
+
+Run the main application:
+
+```bash
+python app.py
+```
+
+The application will start using the configuration defined in the project.
+
+Open the local URL displayed in your terminal to access the application.
+
+---
+
+## ☁️ Deployment
+
+The repository contains deployment configurations for both Railway and Render.
+
+### 🚂 Railway
+
+The project includes:
+
+```text
+railway.toml
+```
+
+and:
+
+```text
+Procfile
+```
+
+for Railway deployment configuration.
+
+The runtime is configured for Python according to:
+
+```text
+runtime.txt
+```
+
+---
+
+### ☁️ Render
+
+The project also includes:
+
+```text
+render.yaml
+```
+
+which can be used for deployment configuration on Render.
+
+---
+
+## 🧠 Recommendation System Concepts
+
+Recommendation systems are generally designed to help users discover items they may find relevant.
+
+Movie recommendation systems commonly use approaches such as:
+
+### Content-Based Filtering
+
+Recommends movies based on similarities between movie attributes, such as genres, tags, or other metadata.
+
+```text
+Selected Movie
+      │
+      ▼
+Movie Features
+      │
+      ▼
+Similarity Calculation
+      │
+      ▼
+Similar Movies
+```
+
+### Collaborative Filtering
+
+Uses patterns in user ratings to identify similarities between users or movies.
+
+```text
+User Ratings
+     │
+     ▼
+Preference Patterns
+     │
+     ▼
+User / Item Similarities
+     │
+     ▼
+Movie Recommendations
+```
+
+### Hybrid Recommendation
+
+Combines multiple recommendation strategies to improve recommendation quality.
+
+> The exact recommendation approach used by this repository should be documented according to the implementation in `recommendation.py`.
+
+---
+
+## 💡 Potential Use Cases
+
+The project can be used as a learning foundation for:
+
+### 🎬 Movie Discovery
+
+Helping users discover movies they may be interested in.
+
+### 📚 Recommendation System Learning
+
+Understanding the basic concepts behind recommender systems.
+
+### 📊 Data Analysis
+
+Exploring user ratings, movie genres, and tags.
+
+### 🤖 Machine Learning Projects
+
+Serving as a foundation for implementing advanced recommendation algorithms.
+
+### 🌐 Web Application Development
+
+Demonstrating how recommendation logic can be integrated into a Python web application.
+
+---
+
+## 🔮 Future Improvements
+
+Potential future enhancements include:
+
+- 🎯 Personalized recommendations
+- ⭐ User-based collaborative filtering
+- 🎬 Item-based collaborative filtering
+- 🧠 Content-based recommendation
+- 🔀 Hybrid recommendation algorithms
+- 📊 Recommendation accuracy evaluation
+- 🔍 Movie search functionality
+- 🏷️ Genre-based filtering
+- ⭐ User rating input
+- ❤️ Favorite movie lists
+- 🔥 Trending movie recommendations
+- 🎞️ Movie posters and metadata integration
+- 🔗 TMDb API integration
+- 📊 Recommendation analytics
+- 👤 User authentication
+- 💾 Database integration
+- 🧠 Deep learning-based recommendation models
+- 🔢 Matrix factorization
+- ⚡ Recommendation caching
+- 📱 Improved mobile responsiveness
+
+---
+
+## ⚠️ Current Project Scope
+
+The current project is a Python-based movie recommendation application using the MovieLens dataset.
+
+The repository contains separate recommendation logic in `recommendation.py`, a main application in `app.py`, and deployment configurations for Railway and Render.
+
+Advanced techniques listed in the **Future Improvements** section should only be considered planned enhancements unless they are already implemented in the current recommendation engine.
+
+---
+
+## 📚 Dataset Acknowledgment
+
+This project uses the **MovieLens `ml-latest-small` dataset** provided by GroupLens Research.
+
+If this dataset is used in academic publications, the dataset documentation recommends citing:
+
+> F. Maxwell Harper and Joseph A. Konstan.  
+> *The MovieLens Datasets: History and Context.*  
+> ACM Transactions on Interactive Intelligent Systems (TiiS), 2015.
+
+Please refer to the original MovieLens dataset documentation included in `README.txt` for complete dataset usage and licensing conditions.
+
+---
+
+## ⚠️ Disclaimer
+
+This project is developed for educational and demonstration purposes.
+
+Movie recommendations generated by the system are based on the implemented recommendation logic and available dataset information. Recommendations do not represent endorsements by MovieLens, GroupLens, the University of Minnesota, IMDb, or TMDb.
+
+---
+
+## 👨‍💻 Developer
+
+**Sandeep Reddy Yaramala**
+
+B.Tech Computer Science & Engineering Student
+
+Interested in:
+
+- Software Engineering
+- Artificial Intelligence
+- Machine Learning
+- Recommendation Systems
+- Full-Stack Development
+
+### GitHub
+
+@sandeepreddy0485
+
+---
+
+## 🤝 Contributing
+
+Contributions and suggestions are welcome.
+
+To contribute:
+
+1. Fork the repository.
+
+2. Create a feature branch:
+
+```bash
+git checkout -b feature/your-feature-name
+```
+
+3. Make your changes.
+
+4. Commit your changes:
+
+```bash
+git commit -m "Add new feature"
+```
+
+5. Push your branch:
+
+```bash
+git push origin feature/your-feature-name
+```
+
+6. Open a Pull Request.
+
+---
+
+## ⭐ Support
+
+If you find this project interesting or useful, consider giving the repository a ⭐.
+
+---
+
+## 📄 License
+
+The application source code is intended for educational and personal development purposes.
+
+The included MovieLens dataset is subject to the licensing and usage conditions specified by GroupLens Research. Refer to `README.txt` for the complete dataset terms.
+
+---
+
+### 🎬 Movie Recommendation System
+
+**A Python-based recommendation application for exploring and discovering movies using the MovieLens dataset.**
